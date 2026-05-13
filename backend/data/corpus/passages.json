@@ -1,0 +1,92 @@
+[
+  {
+    "id": "es-a1-greetings",
+    "level": "A1",
+    "topic": "greetings",
+    "title": "Saludos y presentaciones",
+    "content_es": "Hola, ¿cómo te llamas? Me llamo María. ¿De dónde eres? Soy de México, pero vivo en España desde hace dos años. Mucho gusto en conocerte. El gusto es mío. ¿Cuántos años tienes? Tengo veinticinco años.",
+    "gloss_en": "Basic Spanish greetings and introductions: asking and giving name, origin, age.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a1-numbers",
+    "level": "A1",
+    "topic": "numbers",
+    "title": "Números del uno al cien",
+    "content_es": "Los números del uno al diez son: uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez. Después siguen: once, doce, trece, catorce, quince. Veinte, treinta, cuarenta, cincuenta, sesenta, setenta, ochenta, noventa, cien. Para decir la edad usamos el verbo tener: tengo veinte años.",
+    "gloss_en": "Spanish numbers 1-100 and using 'tener' to express age.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a1-ser-estar",
+    "level": "A1",
+    "topic": "ser vs estar",
+    "title": "Ser o estar: los dos verbos para 'to be'",
+    "content_es": "En español hay dos verbos para 'to be': ser y estar. Ser se usa para la identidad, el origen, la profesión y características permanentes. Por ejemplo: 'Yo soy profesor', 'Ella es de Argentina'. Estar se usa para la ubicación y los estados temporales. Por ejemplo: 'El libro está en la mesa', 'Estoy cansado hoy'.",
+    "gloss_en": "Introduction to ser (permanent) vs estar (temporary/location) with examples.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a1-family",
+    "level": "A1",
+    "topic": "family",
+    "title": "Mi familia",
+    "content_es": "Mi familia tiene cinco personas. Mi padre se llama Carlos y trabaja en un banco. Mi madre se llama Ana y es médica. Tengo un hermano mayor que se llama Luis y una hermana menor que se llama Sofía. Vivimos en una casa pequeña en Madrid. Los fines de semana visitamos a mis abuelos.",
+    "gloss_en": "Vocabulary about family members; possessive adjectives 'mi'.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a2-preterito-imperfecto",
+    "level": "A2",
+    "topic": "past tenses",
+    "title": "Pretérito frente al imperfecto",
+    "content_es": "Cuando contamos historias en el pasado, usamos dos tiempos verbales. El pretérito describe acciones completas y específicas: 'Ayer fui al cine y vi una película'. El imperfecto describe acciones habituales, descripciones o acciones en proceso: 'Cuando era niño, jugaba en el parque todos los días'. A menudo aparecen juntos: 'Estaba lloviendo cuando llegué a casa'.",
+    "gloss_en": "Contrast between pretérito (completed actions) and imperfecto (habitual/descriptive).",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a2-routine",
+    "level": "A2",
+    "topic": "daily routine",
+    "title": "Mi rutina diaria",
+    "content_es": "Todos los días me levanto a las siete de la mañana. Me ducho rápidamente y desayuno café con leche y tostadas. Voy al trabajo en metro porque vivo lejos. Almuerzo a la una en una cafetería cerca de la oficina. Por la tarde, vuelvo a casa, ceno con mi familia y veo la televisión un rato antes de acostarme.",
+    "gloss_en": "Reflexive verbs (levantarse, ducharse, acostarse) and time expressions for daily routines.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-a2-food",
+    "level": "A2",
+    "topic": "food and restaurants",
+    "title": "En el restaurante",
+    "content_es": "Entramos en el restaurante y el camarero nos saluda. '¿Qué desean tomar?', pregunta. Mi amigo pide gazpacho de primero y paella de mariscos de segundo. Yo prefiero la tortilla española y una ensalada. Para beber, una botella de vino tinto. De postre, flan casero. La cuenta, por favor, decimos al final.",
+    "gloss_en": "Restaurant vocabulary, ordering food, Spanish dishes (gazpacho, paella, tortilla).",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-b1-subjuntivo",
+    "level": "B1",
+    "topic": "subjunctive",
+    "title": "Introducción al modo subjuntivo",
+    "content_es": "El modo subjuntivo se usa para expresar deseos, dudas, emociones y situaciones hipotéticas, mientras que el indicativo se usa para hechos. Comparemos: 'Sé que viene' (indicativo, certeza) frente a 'Espero que venga' (subjuntivo, deseo). También aparece después de expresiones como 'es importante que', 'dudo que' y 'ojalá que'. La conjugación cambia: por ejemplo, 'hablar' → 'hable, hables, hable'.",
+    "gloss_en": "Subjunctive mood: when to use it (wishes, doubts, emotions), contrast with indicative.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-b1-condicional",
+    "level": "B1",
+    "topic": "conditional",
+    "title": "El condicional y las situaciones hipotéticas",
+    "content_es": "El condicional se usa para hablar de situaciones hipotéticas o irreales. 'Si tuviera más tiempo, viajaría por toda Sudamérica.' Esta construcción combina el imperfecto del subjuntivo en la cláusula 'si' con el condicional en la cláusula principal. También usamos el condicional para hacer peticiones corteses: '¿Podrías ayudarme?', 'Me gustaría un café, por favor'.",
+    "gloss_en": "Conditional tense: hypothetical 'si' clauses and polite requests.",
+    "source": "synthetic"
+  },
+  {
+    "id": "es-b2-modismos",
+    "level": "B2",
+    "topic": "idioms",
+    "title": "Expresiones idiomáticas comunes",
+    "content_es": "El español está lleno de modismos. 'Estar en las nubes' significa estar distraído o soñar despierto. 'Tomar el pelo a alguien' es engañar o burlarse en broma. 'No tener pelos en la lengua' describe a una persona muy directa que dice lo que piensa sin filtros. 'Costar un ojo de la cara' significa ser muy caro. 'Echar una mano' es ayudar a alguien.",
+    "gloss_en": "Common Spanish idioms involving body parts and weather metaphors.",
+    "source": "synthetic"
+  }
+]

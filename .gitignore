@@ -1,0 +1,30 @@
+# Env / secrets
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / React
+node_modules/
+dist/
+.vite/
+*.log
+
+# Data
+backend/data/chroma/
+backend/data/*.db
+backend/data/*.sqlite
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json.example

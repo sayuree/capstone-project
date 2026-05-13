@@ -1,0 +1,33 @@
+from typing import Annotated, Literal, TypedDict
+
+from langgraph.graph.message import add_messages
+
+CEFRLevel = Literal["A1", "A2", "B1", "B2", "C1", "C2"]
+NextAgent = Literal["content", "quiz", "progress", "end"]
+
+
+class RetrievedDoc(TypedDict):
+    text: str
+    source: str
+    score: float
+
+
+class QuizItem(TypedDict):
+    question: str
+    choices: list[str]
+    answer_index: int
+    explanation: str
+    source_doc_ids: list[str]
+
+
+class LearnerState(TypedDict, total=False):
+    messages: Annotated[list, add_messages]
+    user_id: str
+    target_language: str
+    cefr_level: CEFRLevel
+    current_topic: str | None
+    lesson_content: str | None
+    retrieved_docs: list[RetrievedDoc]
+    quiz: list[QuizItem] | None
+    quiz_results: dict | None
+    next_agent: NextAgent
