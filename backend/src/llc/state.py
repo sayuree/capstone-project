@@ -8,7 +8,8 @@ NextAgent = Literal["content", "quiz", "progress", "end"]
 
 class RetrievedDoc(TypedDict):
     text: str
-    source: str
+    source: str  # display name (title or source_id) — for the lesson UI
+    source_id: str  # stable id — for citations + eval matching
     score: float
 
 

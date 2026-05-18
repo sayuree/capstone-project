@@ -1,6 +1,6 @@
 # Language Learning Companion
 
-Multi-agent Spanish learning companion built with LangGraph, RAG over a CEFR-graded corpus, and a Wiktionary MCP server. Capstone project.
+Multi-agent Spanish + French learning companion built with LangGraph, RAG over a CEFR-graded corpus, and a Wiktionary MCP server. Capstone project.
 
 ## Architecture
 
@@ -22,16 +22,16 @@ Multi-agent Spanish learning companion built with LangGraph, RAG over a CEFR-gra
                        │  content quiz progress
                        └────┬─────┬───┬───┘
                             │     │   │
-                       ┌────▼─┐ ┌─▼─┐ ┌▼────┐
-                       │Chroma│ │MCP│ │SQLite
-                       │ RAG  │ │Wikt│ │ SRS │
-                       └──────┘ └───┘ └─────┘
+                       ┌──────▼┐ ┌▼──┐ ┌▼────┐
+                       │Weaviate│ │MCP│ │SQLite
+                       │  RAG   │ │Wikt│ │ SRS │
+                       └────────┘ └───┘ └─────┘
 ```
 
 **Agents**
-- **Content** — RAG over Spanish corpus (CEFR-tagged), generates lessons grounded in retrieved passages.
+- **Content** — RAG over a bilingual (Spanish + French) CEFR-tagged corpus; generates lessons grounded in retrieved passages.
 - **Quiz** — generates multiple-choice questions from the lesson; grades user answers.
-- **Progress** — tracks CEFR level + SRS (spaced repetition) state in SQLite; chooses next topic.
+- **Progress** — tracks CEFR level + SRS (spaced repetition) state in SQLite; chooses next topic. SRS state is per-user, so the two languages share a UI but have independent progress threads.
 
 **MCP integration** — Wiktionary MCP server provides on-demand definitions, conjugations, and example sentences. Called by Content and Quiz agents as a tool.
 
@@ -42,7 +42,7 @@ Multi-agent Spanish learning companion built with LangGraph, RAG over a CEFR-gra
 | Orchestration | LangGraph (supervisor pattern, shared `LearnerState`) |
 | LLMs | Claude Opus 4.7 (supervisor), Sonnet 4.6 (agents), Haiku 4.5 (grader) |
 | Embeddings | Voyage AI `voyage-3` (multilingual) |
-| Vector DB | Chroma (local persistence) |
+| Vector DB | Weaviate (Docker, BYO Voyage embeddings) |
 | MCP | Wiktionary server (Python `mcp` SDK) |
 | API | FastAPI + uvicorn |
 | DB | SQLite + SQLModel |
@@ -56,6 +56,18 @@ Multi-agent Spanish learning companion built with LangGraph, RAG over a CEFR-gra
 cd backend
 uv sync
 cp .env.example .env   # fill in ANTHROPIC_API_KEY, VOYAGE_API_KEY
+
+# Start Weaviate (required for real ingest + retrieval)
+docker compose up -d weaviate
+
+# Run a real ingest of the corpus into Weaviate
+PYTHONPATH=src uv run python -m llc.rag.ingest
+
+# Upgrading from a pre-rename install? Drop the legacy SpanishPassage collection
+# and reseed the new LessonPassage one in a single pass:
+# PYTHONPATH=src uv run python -m llc.rag.ingest --reset --drop-legacy
+
+# Start the API
 uv run uvicorn --app-dir src llc.api.server:app --reload
 
 # Frontend (separate terminal)
@@ -70,9 +82,16 @@ npm run dev   # http://localhost:5173, /api/* proxied to backend on :8000
 
 ```bash
 cd backend
-uv run pytest                          # unit tests
-uv run pytest tests/test_adversarial.py # negative + adversarial cases
+
+# Unit tests — use InMemoryStore + fake embedder, no external services needed
+uv run pytest
+
+# Integration tests — require Weaviate (and VOYAGE_API_KEY for semantic test)
+docker compose up -d weaviate
+uv run pytest -m integration
 ```
+
+`pytest` is configured with `pythonpath = ["src"]` so the `llc` package imports without an editable install (see the uv-on-macOS note below).
 
 ## Layout
 
@@ -80,13 +99,13 @@ uv run pytest tests/test_adversarial.py # negative + adversarial cases
 backend/
   src/llc/
     agents/     # supervisor, content, quiz, progress
-    rag/        # ingest + retrieve over Chroma
+    rag/        # store protocol, Weaviate impl, ingest, retriever, embedder
     mcp/        # Wiktionary MCP client
     db/         # SQLModel schemas
     api/        # FastAPI app
   data/
-    corpus/     # raw Spanish docs (CEFR-tagged)
-    chroma/     # vector DB persistence (gitignored)
+    corpus/     # raw Spanish + French passages (CEFR-tagged JSON)
+  docker-compose.yml   # Weaviate service
   tests/
 frontend/       # React + Vite
 docs/           # demo script, architecture notes

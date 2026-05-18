@@ -1,6 +1,7 @@
 [
   {
     "id": "es-a1-greetings",
+    "language": "es",
     "level": "A1",
     "topic": "greetings",
     "title": "Saludos y presentaciones",
@@ -10,6 +11,7 @@
   },
   {
     "id": "es-a1-numbers",
+    "language": "es",
     "level": "A1",
     "topic": "numbers",
     "title": "Números del uno al cien",
@@ -19,6 +21,7 @@
   },
   {
     "id": "es-a1-ser-estar",
+    "language": "es",
     "level": "A1",
     "topic": "ser vs estar",
     "title": "Ser o estar: los dos verbos para 'to be'",
@@ -28,6 +31,7 @@
   },
   {
     "id": "es-a1-family",
+    "language": "es",
     "level": "A1",
     "topic": "family",
     "title": "Mi familia",
@@ -37,6 +41,7 @@
   },
   {
     "id": "es-a2-preterito-imperfecto",
+    "language": "es",
     "level": "A2",
     "topic": "past tenses",
     "title": "Pretérito frente al imperfecto",
@@ -46,6 +51,7 @@
   },
   {
     "id": "es-a2-routine",
+    "language": "es",
     "level": "A2",
     "topic": "daily routine",
     "title": "Mi rutina diaria",
@@ -55,6 +61,7 @@
   },
   {
     "id": "es-a2-food",
+    "language": "es",
     "level": "A2",
     "topic": "food and restaurants",
     "title": "En el restaurante",
@@ -64,6 +71,7 @@
   },
   {
     "id": "es-b1-subjuntivo",
+    "language": "es",
     "level": "B1",
     "topic": "subjunctive",
     "title": "Introducción al modo subjuntivo",
@@ -73,6 +81,7 @@
   },
   {
     "id": "es-b1-condicional",
+    "language": "es",
     "level": "B1",
     "topic": "conditional",
     "title": "El condicional y las situaciones hipotéticas",
@@ -82,11 +91,113 @@
   },
   {
     "id": "es-b2-modismos",
+    "language": "es",
     "level": "B2",
     "topic": "idioms",
     "title": "Expresiones idiomáticas comunes",
     "content_es": "El español está lleno de modismos. 'Estar en las nubes' significa estar distraído o soñar despierto. 'Tomar el pelo a alguien' es engañar o burlarse en broma. 'No tener pelos en la lengua' describe a una persona muy directa que dice lo que piensa sin filtros. 'Costar un ojo de la cara' significa ser muy caro. 'Echar una mano' es ayudar a alguien.",
     "gloss_en": "Common Spanish idioms involving body parts and weather metaphors.",
+    "source": "synthetic"
+  },
+
+  {
+    "id": "fr-a1-salutations",
+    "language": "fr",
+    "level": "A1",
+    "topic": "greetings",
+    "title": "Salutations et présentations",
+    "content_es": "Bonjour, comment tu t'appelles ? Je m'appelle Marie. D'où viens-tu ? Je viens du Canada, mais j'habite en France depuis deux ans. Enchanté de te rencontrer. Quel âge as-tu ? J'ai vingt-cinq ans.",
+    "gloss_en": "Basic French greetings and introductions: asking and giving name, origin, age.",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a1-numbers",
+    "language": "fr",
+    "level": "A1",
+    "topic": "numbers",
+    "title": "Les nombres de 1 à 100",
+    "content_es": "Les nombres de un à dix : un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix. Ensuite : onze, douze, treize, quatorze, quinze. Vingt, trente, quarante, cinquante, soixante, soixante-dix, quatre-vingts, quatre-vingt-dix, cent. Pour dire l'âge, on utilise le verbe avoir : j'ai vingt ans.",
+    "gloss_en": "French numbers 1-100 and using 'avoir' to express age (note 70 = 'soixante-dix').",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a1-etre-avoir",
+    "language": "fr",
+    "level": "A1",
+    "topic": "être vs avoir",
+    "title": "Être ou avoir : les deux verbes essentiels",
+    "content_es": "En français, deux verbes sont essentiels : être et avoir. Être décrit l'identité, l'origine et les caractéristiques : 'Je suis étudiant', 'Elle est française'. Avoir indique la possession et l'âge : 'J'ai une voiture', 'Il a trente ans'. Attention : en français on dit 'j'ai faim' (lit. 'I have hunger') et 'j'ai froid' (lit. 'I have cold'), pas 'je suis'.",
+    "gloss_en": "être vs avoir; common 'avoir' idioms where English uses 'be' (avoir faim/froid).",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a1-famille",
+    "language": "fr",
+    "level": "A1",
+    "topic": "family",
+    "title": "Ma famille",
+    "content_es": "Ma famille compte cinq personnes. Mon père s'appelle Pierre et il travaille dans une banque. Ma mère s'appelle Anne et elle est médecin. J'ai un frère aîné qui s'appelle Louis et une sœur cadette qui s'appelle Sophie. Nous habitons dans une petite maison à Paris. Le week-end, nous rendons visite à mes grands-parents.",
+    "gloss_en": "Family vocabulary in French; possessive 'mon/ma/mes'.",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a2-passe-compose",
+    "language": "fr",
+    "level": "A2",
+    "topic": "past tenses",
+    "title": "Passé composé et imparfait",
+    "content_es": "Pour parler du passé en français, on utilise deux temps principaux. Le passé composé exprime une action terminée et précise : 'Hier, je suis allé au cinéma et j'ai vu un film.' L'imparfait décrit une action habituelle, une description, ou une action en cours : 'Quand j'étais enfant, je jouais au parc tous les jours.' Souvent, les deux apparaissent ensemble : 'Il pleuvait quand je suis arrivé à la maison.'",
+    "gloss_en": "Contrast between passé composé (completed) and imparfait (habitual/descriptive) in French.",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a2-routine",
+    "language": "fr",
+    "level": "A2",
+    "topic": "daily routine",
+    "title": "Ma routine quotidienne",
+    "content_es": "Tous les jours, je me lève à sept heures du matin. Je me douche rapidement et je prends un café avec des tartines pour le petit-déjeuner. Je vais au travail en métro parce que j'habite loin. Je déjeune à une heure dans un café près du bureau. L'après-midi, je rentre à la maison, je dîne avec ma famille et je regarde la télévision un moment avant de me coucher.",
+    "gloss_en": "French reflexive verbs (se lever, se doucher, se coucher) and daily routine vocabulary.",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-a2-restaurant",
+    "language": "fr",
+    "level": "A2",
+    "topic": "food and restaurants",
+    "title": "Au restaurant",
+    "content_es": "Nous entrons dans le restaurant et le serveur nous accueille. 'Que désirez-vous boire ?' demande-t-il. Mon ami commande une soupe à l'oignon en entrée et un bœuf bourguignon comme plat principal. Moi, je préfère une quiche lorraine et une salade. Comme boisson, une bouteille de vin rouge. Pour le dessert, une crème brûlée. 'L'addition, s'il vous plaît', disons-nous à la fin.",
+    "gloss_en": "French restaurant vocabulary; classic French dishes (soupe à l'oignon, bœuf bourguignon, quiche).",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-b1-subjonctif",
+    "language": "fr",
+    "level": "B1",
+    "topic": "subjunctive",
+    "title": "Le subjonctif présent",
+    "content_es": "Le subjonctif exprime un souhait, un doute, une émotion ou une nécessité, alors que l'indicatif exprime un fait. Comparons : 'Je sais qu'il vient' (indicatif, certitude) et 'Je veux qu'il vienne' (subjonctif, souhait). On le trouve après des expressions comme 'il faut que', 'bien que', 'pour que' et 'je doute que'. La conjugaison change : par exemple, 'parler' → 'que je parle, que tu parles, qu'il parle'.",
+    "gloss_en": "French subjunctive mood; common triggers (il faut que, bien que, pour que).",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-b1-conditionnel",
+    "language": "fr",
+    "level": "B1",
+    "topic": "conditional",
+    "title": "Le conditionnel et les hypothèses",
+    "content_es": "Le conditionnel sert à parler de situations hypothétiques ou irréelles. 'Si j'avais plus de temps, je voyagerais en Europe.' Cette construction combine l'imparfait dans la proposition 'si' et le conditionnel dans la proposition principale. On utilise aussi le conditionnel pour faire des demandes polies : 'Pourriez-vous m'aider ?', 'Je voudrais un café, s'il vous plaît.'",
+    "gloss_en": "French conditional; hypothetical 'si' clauses (si + imparfait + conditionnel) and polite requests.",
+    "source": "synthetic"
+  },
+  {
+    "id": "fr-b2-expressions",
+    "language": "fr",
+    "level": "B2",
+    "topic": "idioms",
+    "title": "Expressions idiomatiques courantes",
+    "content_es": "Le français est riche en expressions idiomatiques. 'Être dans la lune' signifie être distrait ou rêveur. 'Poser un lapin à quelqu'un' veut dire ne pas venir à un rendez-vous. 'Ne pas avoir la langue dans sa poche' décrit quelqu'un de très direct qui dit ce qu'il pense. 'Coûter les yeux de la tête' signifie être très cher. 'Donner un coup de main' veut dire aider quelqu'un.",
+    "gloss_en": "Common French idioms; many parallel Spanish ones (être dans la lune ≈ estar en las nubes).",
     "source": "synthetic"
   }
 ]

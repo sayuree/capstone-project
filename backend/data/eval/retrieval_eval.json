@@ -1,0 +1,41 @@
+[
+  {"query": "How do I introduce myself in Spanish?", "expected_id": "es-a1-greetings"},
+  {"query": "¿Cómo te llamas?", "expected_id": "es-a1-greetings"},
+  {"query": "Spanish greetings basics", "expected_id": "es-a1-greetings"},
+
+  {"query": "How do I count to ten in Spanish?", "expected_id": "es-a1-numbers"},
+  {"query": "Spanish numbers vocabulary", "expected_id": "es-a1-numbers"},
+  {"query": "How to say my age in Spanish", "expected_id": "es-a1-numbers"},
+
+  {"query": "Difference between ser and estar", "expected_id": "es-a1-ser-estar"},
+  {"query": "When do I use ser vs estar?", "expected_id": "es-a1-ser-estar"},
+  {"query": "Spanish verbs for 'to be'", "expected_id": "es-a1-ser-estar"},
+
+  {"query": "Family vocabulary in Spanish", "expected_id": "es-a1-family"},
+  {"query": "How do I describe my family?", "expected_id": "es-a1-family"},
+  {"query": "padre madre hermano hermana", "expected_id": "es-a1-family"},
+
+  {"query": "Pretérito vs imperfecto, when to use each", "expected_id": "es-a2-preterito-imperfecto"},
+  {"query": "Past tense in Spanish narratives", "expected_id": "es-a2-preterito-imperfecto"},
+  {"query": "Difference between Spanish past tenses", "expected_id": "es-a2-preterito-imperfecto"},
+
+  {"query": "How to talk about my daily routine in Spanish", "expected_id": "es-a2-routine"},
+  {"query": "Reflexive verbs for daily activities", "expected_id": "es-a2-routine"},
+  {"query": "Spanish vocabulary for morning routines", "expected_id": "es-a2-routine"},
+
+  {"query": "Ordering food in a Spanish restaurant", "expected_id": "es-a2-food"},
+  {"query": "Spanish restaurant phrases", "expected_id": "es-a2-food"},
+  {"query": "How to ask for the bill in Spanish", "expected_id": "es-a2-food"},
+
+  {"query": "When to use the Spanish subjunctive", "expected_id": "es-b1-subjuntivo"},
+  {"query": "Subjunctive vs indicative in Spanish", "expected_id": "es-b1-subjuntivo"},
+  {"query": "Ojalá que and subjunctive triggers", "expected_id": "es-b1-subjuntivo"},
+
+  {"query": "Conditional tense in Spanish", "expected_id": "es-b1-condicional"},
+  {"query": "How to express hypothetical situations in Spanish", "expected_id": "es-b1-condicional"},
+  {"query": "Polite requests using condicional", "expected_id": "es-b1-condicional"},
+
+  {"query": "Common Spanish idioms", "expected_id": "es-b2-modismos"},
+  {"query": "What does 'estar en las nubes' mean?", "expected_id": "es-b2-modismos"},
+  {"query": "Spanish expressions involving body parts", "expected_id": "es-b2-modismos"}
+]

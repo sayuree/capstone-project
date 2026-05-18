@@ -6,13 +6,15 @@ requires-python = ">=3.11"
 dependencies = [
     # LangGraph + LLM
     "langgraph>=0.2.50",
+    "langgraph-checkpoint-sqlite>=2.0.0",
     "langchain>=0.3.0",
     "langchain-anthropic>=0.3.0",
+    "langchain-google-genai>=2.0.0",
     "langchain-voyageai>=0.1.4",
     "langsmith>=0.1.140",
 
     # RAG
-    "chromadb>=0.5.20",
+    "weaviate-client>=4.9,<5.0",
     "voyageai>=0.3.0",
 
     # MCP
@@ -38,6 +40,7 @@ dev = [
     "pytest-asyncio>=0.24.0",
     "ruff>=0.7.0",
     "ragas>=0.2.0",
+    "rapidfuzz>=3.10",  # required by Ragas NonLLMContextRecall
 ]
 
 [tool.uv]
@@ -53,4 +56,5 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 markers = [
     "integration: tests that require external API keys (VOYAGE_API_KEY, ANTHROPIC_API_KEY)",
+    "eval: full retrieval eval against real Voyage + Weaviate (slow on free tier)",
 ]

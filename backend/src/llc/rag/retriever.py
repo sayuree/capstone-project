@@ -1,9 +1,20 @@
-from llc.config import settings
-from llc.rag.embedder import Embedder, VoyageEmbedder
-from llc.rag.store import get_collection
+from llc.rag.embedder import Embedder, make_embedder
+from llc.rag.reranker import Reranker
+from llc.rag.store import VectorStore
 from llc.state import RetrievedDoc
 
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+# Module-level cache so the throttle clock (Voyage) or auth client (Google)
+# is shared across calls within the same process.
+_default_embedder: Embedder | None = None
+
+
+def _get_default_embedder() -> Embedder:
+    global _default_embedder
+    if _default_embedder is None:
+        _default_embedder = make_embedder()
+    return _default_embedder
 
 
 def _allowed_levels(max_level: str) -> list[str]:
@@ -17,36 +28,61 @@ def retrieve(
     query: str,
     k: int = 5,
     cefr_level: str | None = None,
+    language: str | None = None,
     *,
     embedder: Embedder | None = None,
-    persist_dir: str | None = None,
+    store: VectorStore | None = None,
+    reranker: Reranker | None = None,
+    over_fetch: int = 20,
 ) -> list[RetrievedDoc]:
     if not query.strip():
         return []
 
-    embedder = embedder or VoyageEmbedder(api_key=settings.voyage_api_key)
-    collection = get_collection(persist_dir or settings.chroma_persist_dir)
+    owns_store = store is None
 
-    query_emb = embedder.embed_query(query)
-    where = {"level": {"$in": _allowed_levels(cefr_level)}} if cefr_level else None
+    if embedder is None:
+        embedder = _get_default_embedder()
 
-    result = collection.query(
-        query_embeddings=[query_emb],
-        n_results=k,
-        where=where,
-    )
+    if store is None:
+        from llc.config import settings
+        from llc.rag.weaviate_store import WeaviateStore
 
-    docs: list[RetrievedDoc] = []
-    documents = result["documents"][0] if result["documents"] else []
-    metadatas = result["metadatas"][0] if result["metadatas"] else []
-    distances = result["distances"][0] if result["distances"] else []
-
-    for doc, meta, dist in zip(documents, metadatas, distances):
-        docs.append(
-            RetrievedDoc(
-                text=doc,
-                source=meta.get("title", "unknown") if meta else "unknown",
-                score=1.0 - float(dist),
-            )
+        store = WeaviateStore(
+            url=settings.weaviate_url,
+            grpc_port=settings.weaviate_grpc_port,
+            api_key=settings.weaviate_api_key,
         )
-    return docs
+
+    try:
+        query_emb = embedder.embed_query(query)
+        level_filter = _allowed_levels(cefr_level) if cefr_level else None
+        fetch_k = max(k, over_fetch) if reranker else k
+        results = store.query(
+            query_emb, k=fetch_k, level_filter=level_filter, language=language
+        )
+
+        if reranker and len(results) > 1:
+            texts = [r["text"] for r in results]
+            ranked = reranker.rerank(query, texts, top_k=k)
+            return [
+                RetrievedDoc(
+                    text=results[rr["index"]]["text"],
+                    source=results[rr["index"]]["title"] or results[rr["index"]]["source_id"],
+                    source_id=results[rr["index"]]["source_id"],
+                    score=rr["score"],
+                )
+                for rr in ranked
+            ]
+
+        return [
+            RetrievedDoc(
+                text=r["text"],
+                source=r["title"] or r["source_id"],
+                source_id=r["source_id"],
+                score=float(r["score"]),
+            )
+            for r in results[:k]
+        ]
+    finally:
+        if owns_store:
+            store.close()

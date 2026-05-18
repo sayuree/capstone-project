@@ -1,6 +1,34 @@
 import hashlib
 
 
+class FakeLLM:
+    """Records the messages it was invoked with and returns a canned reply."""
+
+    def __init__(self, reply: str = "## Test lesson\n\n**Concept.** Stub.") -> None:
+        self.reply = reply
+        self.calls: list[list] = []
+
+    def invoke(self, messages):
+        self.calls.append(messages)
+
+        class _Resp:
+            def __init__(self, content):
+                self.content = content
+
+        return _Resp(self.reply)
+
+
+class ReverseReranker:
+    """Test reranker that reverses the input order — useful for asserting
+    the rerank stage actually ran, since the cosine top-k would order
+    things differently."""
+
+    def rerank(self, query: str, documents: list[str], top_k: int) -> list[dict]:
+        n = len(documents)
+        k = min(top_k, n)
+        return [{"index": n - 1 - i, "score": float(n - i)} for i in range(k)]
+
+
 class FakeEmbedder:
     """Deterministic, content-derived embedder for unit tests.
 
