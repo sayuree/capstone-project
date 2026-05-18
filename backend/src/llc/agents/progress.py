@@ -163,6 +163,8 @@ def make_progress_node(
 
             quiz_results = s.get("quiz_results")
             if quiz_results:
+                # Grade-only path: apply SRS + CEFR updates and halt with the
+                # graded results still in state. The user advances via /api/next.
                 per_topic = _aggregate_quiz_by_topic(
                     list(s.get("quiz", []) or []), quiz_results
                 )
@@ -171,7 +173,15 @@ def make_progress_node(
                 if new_level != current_level:
                     update_profile_level(session, user_id, new_level)
                     current_level = new_level
+                return {
+                    "user_id": user_id,
+                    "target_language": language,
+                    "cefr_level": current_level,
+                    "graded_phase": True,
+                }
 
+            # Advance path: pick next topic and reset the lesson cycle so the
+            # supervisor routes back through Content → Quiz.
             new_topic = _pick_topic(
                 session, user_id, current_level, _topics(), now, language=language
             )
@@ -181,11 +191,11 @@ def make_progress_node(
             "target_language": language,
             "cefr_level": current_level,
             "current_topic": new_topic,
-            # Clear the lesson cycle so supervisor routes back through Content → Quiz.
             "lesson_content": None,
             "retrieved_docs": [],
             "quiz": None,
             "quiz_results": None,
+            "graded_phase": False,
         }
 
     return progress_node

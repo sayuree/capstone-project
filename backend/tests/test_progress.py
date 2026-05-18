@@ -61,6 +61,7 @@ def test_picks_a1_topic_for_new_learner(engine, corpus, fixed_now):
     assert out["lesson_content"] is None
     assert out["quiz"] is None
     assert out["quiz_results"] is None
+    assert out["graded_phase"] is False
 
 
 def test_creates_profile_on_first_call(engine, corpus, fixed_now):
@@ -213,6 +214,37 @@ def test_prefers_due_topic_over_new(engine, corpus, fixed_now):
 
     out = node(LearnerState(user_id="u1", cefr_level="A1"))
     assert out["current_topic"] == "t-a1-a"
+
+
+def test_grade_path_halts_and_keeps_lesson_cycle_visible(engine, corpus, fixed_now):
+    """When quiz_results is present, progress applies SRS and sets graded_phase=True
+    so the supervisor halts the graph with the graded quiz still in state. The
+    user advances explicitly via /api/next."""
+    _, now_fn = fixed_now
+    node = make_progress_node(engine=engine, corpus_path=corpus, now_fn=now_fn)
+
+    quiz: list[QuizItem] = [{
+        "question": "Q", "choices": list("abcd"), "answer_index": 0,
+        "explanation": "e", "source_doc_ids": ["t-a1-a"],
+    }]
+    results = _quiz_results([{
+        "question": "Q", "user_answer_index": 0, "correct_answer_index": 0,
+        "is_correct": True, "explanation": "e",
+    }])
+
+    out = node(LearnerState(
+        user_id="u1", cefr_level="A1",
+        current_topic="t-a1-a", lesson_content="lesson text",
+        quiz=quiz, quiz_results=results,
+    ))
+
+    # SRS was applied (verified via DB in other tests).
+    # Critically, the grade path does NOT pick a new topic or clear the cycle:
+    assert out.get("graded_phase") is True
+    assert "current_topic" not in out  # left intact for the UI
+    assert "lesson_content" not in out
+    assert "quiz" not in out
+    assert "quiz_results" not in out
 
 
 def test_no_topics_at_level_returns_none(engine, tmp_path: Path, fixed_now):

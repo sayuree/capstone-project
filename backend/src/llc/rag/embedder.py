@@ -5,6 +5,7 @@ from typing import Protocol
 DEFAULT_EMBEDDING_MODELS = {
     "google": "models/gemini-embedding-001",
     "voyage": "voyage-3",
+    "ollama": "nomic-embed-text",
 }
 
 
@@ -82,6 +83,26 @@ class GoogleEmbedder:
         return self._client.embed_query(text)
 
 
+class OllamaEmbedder:
+    """Local Ollama embeddings — no rate limits, no API keys. Defaults to
+    `nomic-embed-text` (768-dim multilingual)."""
+
+    def __init__(
+        self,
+        model: str = "nomic-embed-text",
+        base_url: str = "http://localhost:11434",
+    ) -> None:
+        from langchain_ollama import OllamaEmbeddings
+
+        self._client = OllamaEmbeddings(model=model, base_url=base_url)
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return self._client.embed_documents(list(texts))
+
+    def embed_query(self, text: str) -> list[float]:
+        return self._client.embed_query(text)
+
+
 def make_embedder() -> Embedder:
     """Construct the default Embedder based on settings.embedding_provider."""
     from llc.config import settings
@@ -106,6 +127,13 @@ def make_embedder() -> Embedder:
             rpm=settings.voyage_rpm,
         )
 
+    if provider == "ollama":
+        return OllamaEmbedder(
+            model=model or settings.ollama_embed_model,
+            base_url=settings.ollama_base_url,
+        )
+
     raise ValueError(
-        f"Unknown EMBEDDING_PROVIDER={provider!r}. Expected 'google' or 'voyage'."
+        f"Unknown EMBEDDING_PROVIDER={provider!r}. "
+        "Expected 'google', 'voyage', or 'ollama'."
     )

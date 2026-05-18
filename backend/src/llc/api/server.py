@@ -251,6 +251,35 @@ async def turn_stream(req: TurnRequest, request: Request):
     )
 
 
+@app.post("/api/next/stream")
+async def next_stream(req: TurnRequest, request: Request):
+    """Advance after a graded turn: clear graded_phase + the lesson cycle, then
+    stream the new lesson cycle (advance → content → quiz)."""
+    graph = request.app.state.graph
+    config: dict[str, Any] = {"configurable": {"thread_id": req.user_id}}
+    await graph.aupdate_state(
+        config,
+        {
+            "graded_phase": False,
+            "current_topic": None,
+            "lesson_content": None,
+            "retrieved_docs": [],
+            "quiz": None,
+            "quiz_results": None,
+        },
+    )
+    initial = {
+        "user_id": req.user_id,
+        "target_language": req.target_language or "es",
+        "cefr_level": "A1",
+    }
+    return StreamingResponse(
+        _stream_events(graph, initial, config),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
+
+
 @app.post("/api/reset/{user_id}")
 async def reset(user_id: str, request: Request) -> dict:
     """Wipe the LangGraph checkpoint for a user. Useful for demo resets."""
@@ -266,6 +295,7 @@ async def reset(user_id: str, request: Request) -> dict:
             "retrieved_docs": [],
             "quiz": None,
             "quiz_results": None,
+            "graded_phase": False,
         },
     )
     return {"status": "reset"}

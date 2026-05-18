@@ -6,9 +6,18 @@ interface Props {
   currentTopic: string | null;
   onNext: () => void;
   onReset: () => void;
+  nextLabel?: string;
+  disabled?: boolean;
 }
 
-export function ProgressSidebar({ progress, currentTopic, onNext, onReset }: Props) {
+export function ProgressSidebar({
+  progress,
+  currentTopic,
+  onNext,
+  onReset,
+  nextLabel = "Next lesson",
+  disabled = false,
+}: Props) {
   return (
     <aside className="bg-white rounded-xl border border-slate-200 p-6 space-y-5">
       <div>
@@ -60,14 +69,16 @@ export function ProgressSidebar({ progress, currentTopic, onNext, onReset }: Pro
         <button
           type="button"
           onClick={onNext}
-          className="w-full px-3 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 transition"
+          disabled={disabled}
+          className="w-full px-3 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:bg-slate-300 disabled:cursor-not-allowed transition"
         >
-          Next lesson
+          {nextLabel}
         </button>
         <button
           type="button"
           onClick={onReset}
-          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50 transition"
+          disabled={disabled}
+          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-slate-600 text-xs hover:bg-slate-50 disabled:opacity-50 disabled:cursor-not-allowed transition"
         >
           Reset session
         </button>

@@ -17,10 +17,40 @@ LangGraph Orchestrator (supervisor -> progress/content/quiz)
    ├─ Progress + persistence -> SQLite (profile, topic progress, attempts)
    ├─ Content retrieval -> Weaviate Vector DB
    ├─ Lexical enrichment -> Wiktionary MCP server
-   └─ LLM inference -> provider adapters (Gemini/Anthropic)
+   └─ LLM inference -> provider adapters (Ollama / Gemini / Anthropic)
 ```
 
 ## 3. Logical architecture
+
+```mermaid
+flowchart TD
+    U[Learner / Web UI\nReact + Vite] -->|HTTP + NDJSON stream| API[FastAPI API]
+
+    API --> G[LangGraph Orchestrator\nSupervisor]
+    G --> P[Progress Agent]
+    G --> C[Content Agent]
+    G --> Q[Quiz Agent]
+
+    P --> DB[(SQLite\nProfile + SRS + Attempts)]
+    P --> CP[(LangGraph Checkpoint DB)]
+
+    C --> W[(Weaviate\nLessonPassage vectors)]
+    C --> MCP[Wiktionary MCP Server]
+    Q --> DB
+
+    C --> LLM[LLM Provider Adapter\nOllama / Gemini / Anthropic]
+    Q --> LLM
+
+    subgraph Data_Contracts[Shared LearnerState]
+      S1[user_id, target_language]
+      S2[cefr_level, current_topic]
+      S3[lesson_content, retrieved_docs]
+      S4[quiz, quiz_results]
+      S5[next_agent]
+    end
+
+    G --- Data_Contracts
+```
 
 ```text
 ┌───────────────────────────────────────────────────────────────────────────┐
@@ -70,7 +100,7 @@ LangGraph Orchestrator (supervisor -> progress/content/quiz)
 
 Core state fields:
 
-- user and language: `user_id`, `target_language`
+- user and language: `user_id`, `target_language` (ISO 639-1; supported set: `es`, `fr`)
 - learning context: `cefr_level`, `current_topic`
 - lesson artifacts: `lesson_content`, `retrieved_docs`
 - assessment artifacts: `quiz`, `quiz_results`
@@ -99,8 +129,9 @@ Core state fields:
   - quiz attempts
 - LangGraph checkpoint DB:
   - per-thread graph state for resumable turns
-- Weaviate collection:
-  - `source_id`, text, language, level, topic, title, vector
+- Weaviate collection (`LessonPassage`):
+  - `source_id`, text, `language`, `level`, topic, title, vector
+  - `language` and `level` properties drive per-turn filtering so each language only retrieves from its own passages.
 
 ### 5.2 Data flow constraints
 
@@ -112,15 +143,16 @@ Core state fields:
 
 ### 6.1 LLM providers
 
-- Provider abstraction supports Gemini and Anthropic.
-- Model selection and keys are environment-driven.
-- Structured output mode is used for quiz schema safety.
+- Provider abstraction supports **Gemini, Anthropic, and local Ollama**, selected via `LLM_PROVIDER`. Default for development and the demo is `ollama` (model: `qwen2.5:7b-instruct`) so the system stays operable when cloud free-tier quotas are exhausted.
+- Model selection, base URL, and API keys are environment-driven.
+- Structured output mode (`with_structured_output(PydanticModel)`) is used for the Quiz agent so schema correctness is enforced regardless of provider — Ollama uses JSON-schema mode under the hood, Gemini/Claude use their native tool-call paths.
 
 ### 6.2 Embeddings and reranking
 
-- Pluggable embedding provider (Google/Voyage).
+- Pluggable embedding provider — **Ollama (`nomic-embed-text`, 768-dim multilingual, default), Google (`gemini-embedding-001`), and Voyage AI (`voyage-3`)** — selected via `EMBEDDING_PROVIDER`.
 - Optional reranking stage after vector recall.
-- Rate-limit-aware throttling for constrained API tiers.
+- Rate-limit-aware throttling for constrained API tiers (Voyage free tier: 3 RPM).
+- Changing the embedder requires re-ingesting the corpus because vector spaces aren't comparable across providers; the ingest CLI exposes `--reset` for this.
 
 ### 6.3 MCP integration
 
@@ -130,7 +162,7 @@ Core state fields:
 
 ## 7. Deployment blueprint
 
-## 7.1 Environments
+### 7.1 Environments
 
 - Local/dev:
   - Backend: uv + FastAPI

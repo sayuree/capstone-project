@@ -38,7 +38,7 @@ Primary objectives:
 ### Notable technical decisions
 
 - Chosen **typed shared state** (`LearnerState`) to keep inter-agent contracts explicit.
-- Implemented **provider-agnostic LLM/embedding factories** to support cost/performance switching.
+- Implemented **provider-agnostic LLM/embedding factories** covering local Ollama (default), Gemini, and Anthropic for LLMs and Ollama, Google, and Voyage for embeddings — switching is one `.env` flip plus a corpus re-ingest. The local default means the demo runs without rate limits or cloud keys.
 - Added **NDJSON streaming events** (`agent_start`, `token`, `tool_start`, `final`) for transparent UX.
 - Preserved **testability via dependency injection** (fake LLM/retriever/SRS hooks).
 - Separated **pure grading and SRS logic** from transport/framework code to reduce coupling.
@@ -49,7 +49,7 @@ Primary objectives:
 
 - End-to-end multi-agent cycle is functioning with UI-level streaming feedback.
 - Bilingual support ships out of the box: Spanish and French share the same agent graph, RAG pipeline, and Wiktionary MCP path, with per-user SRS threads kept independent per language.
-- Backend test suite is substantial (97 test cases discovered) across:
+- Backend test suite is substantial (99 test cases discovered) across:
   - retrieval/ingest,
   - agent behavior (including per-language key-term extraction),
   - SRS and CEFR heuristics (per-language complexity tagging),

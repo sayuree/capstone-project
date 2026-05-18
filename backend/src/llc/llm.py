@@ -1,9 +1,10 @@
 """Provider-agnostic LLM factory.
 
 Reads `settings.llm_provider` and returns a LangChain `BaseChatModel`
-with consistent behavior across Gemini and Claude:
+with consistent behavior across Gemini, Claude, and local Ollama:
 - temperature + max_tokens passthrough
-- `.with_structured_output(schema)` works on both (used by the Quiz agent)
+- `.with_structured_output(schema)` works on all three (used by the Quiz agent;
+  Ollama uses JSON-schema-mode via the underlying Ollama API)
 """
 
 from __future__ import annotations
@@ -43,7 +44,17 @@ def make_llm(*, temperature: float = 0.4, max_tokens: int = 1500):
             max_tokens=max_tokens,
         )
 
+    if provider == "ollama":
+        from langchain_ollama import ChatOllama
+
+        return ChatOllama(
+            model=settings.ollama_model,
+            base_url=settings.ollama_base_url,
+            temperature=temperature,
+            num_predict=max_tokens,
+        )
+
     raise ValueError(
         f"Unknown LLM_PROVIDER={settings.llm_provider!r}. "
-        "Expected 'gemini' or 'anthropic'."
+        "Expected 'gemini', 'anthropic', or 'ollama'."
     )

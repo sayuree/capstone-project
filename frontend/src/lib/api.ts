@@ -29,24 +29,10 @@ export type StreamEvent =
   | { type: "final"; state: TurnResponse }
   | { type: "error"; message: string };
 
-export async function* streamTurn(
-  userId: string,
-  targetLanguage: LanguageCode,
-  quizAnswers?: number[]
-): AsyncGenerator<StreamEvent> {
-  const response = await fetch("/api/turn/stream", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      user_id: userId,
-      target_language: targetLanguage,
-      quiz_answers: quizAnswers ?? null,
-    }),
-  });
+async function* readNdjson(response: Response): AsyncGenerator<StreamEvent> {
   if (!response.ok || !response.body) {
     throw new Error(`stream failed (${response.status})`);
   }
-
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
@@ -79,6 +65,39 @@ export async function* streamTurn(
   } finally {
     reader.releaseLock();
   }
+}
+
+export async function* streamTurn(
+  userId: string,
+  targetLanguage: LanguageCode,
+  quizAnswers?: number[]
+): AsyncGenerator<StreamEvent> {
+  const response = await fetch("/api/turn/stream", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: userId,
+      target_language: targetLanguage,
+      quiz_answers: quizAnswers ?? null,
+    }),
+  });
+  yield* readNdjson(response);
+}
+
+export async function* streamNext(
+  userId: string,
+  targetLanguage: LanguageCode
+): AsyncGenerator<StreamEvent> {
+  const response = await fetch("/api/next/stream", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: userId,
+      target_language: targetLanguage,
+      quiz_answers: null,
+    }),
+  });
+  yield* readNdjson(response);
 }
 
 export async function getProgress(userId: string): Promise<ProgressDTO> {

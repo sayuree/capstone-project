@@ -5,16 +5,18 @@ interface Props {
   quiz: QuizItem[];
   results: QuizResults | null;
   onSubmit: (answers: number[]) => void;
+  onNext: () => void;
   submitting: boolean;
+  advancing: boolean;
 }
 
-export function QuizCard({ quiz, results, onSubmit, submitting }: Props) {
+export function QuizCard({ quiz, results, onSubmit, onNext, submitting, advancing }: Props) {
   const [answers, setAnswers] = useState<(number | null)[]>(
     () => Array(quiz.length).fill(null)
   );
 
   if (results) {
-    return <GradedQuiz quiz={quiz} results={results} />;
+    return <GradedQuiz quiz={quiz} results={results} onNext={onNext} advancing={advancing} />;
   }
 
   const allAnswered = answers.every((a) => a !== null);
@@ -69,7 +71,17 @@ export function QuizCard({ quiz, results, onSubmit, submitting }: Props) {
   );
 }
 
-function GradedQuiz({ quiz, results }: { quiz: QuizItem[]; results: QuizResults }) {
+function GradedQuiz({
+  quiz,
+  results,
+  onNext,
+  advancing,
+}: {
+  quiz: QuizItem[];
+  results: QuizResults;
+  onNext: () => void;
+  advancing: boolean;
+}) {
   return (
     <div className="bg-white rounded-xl border border-slate-200 p-6 md:p-8">
       <div className="flex items-center justify-between mb-4">
@@ -123,6 +135,16 @@ function GradedQuiz({ quiz, results }: { quiz: QuizItem[]; results: QuizResults 
           </li>
         ))}
       </ol>
+      <div className="mt-6 flex justify-end">
+        <button
+          type="button"
+          onClick={onNext}
+          disabled={advancing}
+          className="px-4 py-2 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 disabled:bg-slate-400 disabled:cursor-not-allowed transition inline-flex items-center gap-1.5"
+        >
+          {advancing ? "Loading next lesson…" : (<>Next topic <span aria-hidden>→</span></>)}
+        </button>
+      </div>
     </div>
   );
 }

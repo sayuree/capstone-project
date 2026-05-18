@@ -31,4 +31,8 @@ class LearnerState(TypedDict, total=False):
     retrieved_docs: list[RetrievedDoc]
     quiz: list[QuizItem] | None
     quiz_results: dict | None
+    # True after the progress agent has applied SRS for a graded quiz but
+    # before the user has chosen to advance. Halts the supervisor so the
+    # graded results stay visible in the UI.
+    graded_phase: bool
     next_agent: NextAgent
